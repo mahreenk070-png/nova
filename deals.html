@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deals – NovaMart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--primary:#0a2540;--accent:#e8a020;--accent2:#00c49a;--light:#f5f7fb;--text:#1a1a2e;--muted:#6b7a99;--border:#e2e8f0;--gradient:linear-gradient(135deg,#0a2540 0%,#1a4a7a 100%);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text);}
+    h1,h2,h3{font-family:'Playfair Display',serif;}
+    .navbar{background:var(--primary);padding:14px 0;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,0.2);}
+    .navbar-brand{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff!important;}
+    .navbar-brand span{color:var(--accent);}
+    .nav-link{color:rgba(255,255,255,0.82)!important;font-weight:500;font-size:0.95rem;padding:6px 14px!important;border-radius:6px;transition:all 0.2s;}
+    .nav-link:hover,.nav-link.active{color:#fff!important;background:rgba(255,255,255,0.1);}
+    .nav-icons a{color:rgba(255,255,255,0.85);font-size:1.1rem;margin-left:14px;position:relative;}
+    .nav-icons a:hover{color:var(--accent);}
+    .badge-cart{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.65rem;display:flex;align-items:center;justify-content:center;font-weight:600;}
+    .search-bar{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:30px;padding:8px 20px;color:#fff;font-size:0.9rem;width:280px;outline:none;}
+    .search-bar::placeholder{color:rgba(255,255,255,0.5);}
+    /* DEALS HERO */
+    .deals-hero{background:linear-gradient(135deg,#c0392b 0%,#8e1a1a 100%);padding:60px 0;color:#fff;position:relative;overflow:hidden;}
+    .deals-hero::before{content:'SALE';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:12rem;font-weight:800;opacity:0.05;line-height:1;}
+    .deals-hero h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:10px;}
+    .deals-hero p{color:rgba(255,255,255,0.75);font-size:1.05rem;margin-bottom:28px;}
+    .countdown-band{background:rgba(0,0,0,0.2);padding:16px 24px;border-radius:16px;display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .cd-unit{text-align:center;}
+    .cd-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:#fff;font-weight:800;line-height:1;}
+    .cd-label{color:rgba(255,255,255,0.55);font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;}
+    .cd-sep{font-size:2rem;color:rgba(255,255,255,0.4);font-weight:700;}
+    /* DEAL TABS */
+    .deal-tabs{background:#fff;border-radius:14px;padding:6px;display:inline-flex;gap:4px;border:1px solid var(--border);}
+    .deal-tab{padding:9px 20px;border-radius:10px;font-size:0.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s;border:none;background:transparent;}
+    .deal-tab.active{background:var(--primary);color:#fff;}
+    /* DEAL CARDS */
+    .deal-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.05);transition:all 0.3s;position:relative;}
+    .deal-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(10,37,64,0.13);}
+    .deal-badge{position:absolute;top:14px;left:14px;background:#c0392b;color:#fff;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:20px;z-index:2;}
+    .deal-img-wrap{background:var(--light);padding:24px;min-height:180px;display:flex;align-items:center;justify-content:center;}
+    .deal-img-wrap img{max-height:140px;object-fit:contain;transition:transform 0.4s;}
+    .deal-card:hover .deal-img-wrap img{transform:scale(1.06);}
+    .deal-body{padding:18px 20px;}
+    .deal-name{font-weight:600;font-size:0.95rem;color:var(--text);margin-bottom:6px;}
+    .deal-price{color:var(--accent);font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;}
+    .deal-old{color:var(--muted);text-decoration:line-through;font-size:0.85rem;margin-left:6px;}
+    .deal-progress{height:6px;background:var(--border);border-radius:3px;margin:10px 0 4px;}
+    .deal-progress-bar{height:100%;background:var(--accent);border-radius:3px;}
+    .deal-sold{font-size:0.75rem;color:var(--muted);}
+    .btn-addcart{border:2px solid var(--primary);color:var(--primary);border-radius:20px;padding:7px 18px;font-size:0.82rem;font-weight:600;background:transparent;transition:all 0.25s;cursor:pointer;width:100%;margin-top:10px;}
+    .btn-addcart:hover{background:var(--primary);color:#fff;}
+    footer{background:var(--primary);color:rgba(255,255,255,0.75);padding:40px 0 20px;}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;}
+    .footer-brand span{color:var(--accent);}
+    .footer-bottom{color:rgba(255,255,255,0.35);font-size:0.82rem;}
+    .footer-links{list-style:none;padding:0;display:flex;gap:20px;flex-wrap:wrap;}
+    .footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;}
+    .footer-links a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Nova<span>Mart</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-white"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html"><i class="fas fa-store me-1"></i>Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="vendors.html"><i class="fas fa-building me-1"></i>Vendors</a></li>
+        <li class="nav-item"><a class="nav-link active" href="deals.html"><i class="fas fa-tags me-1"></i>Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <input type="text" class="search-bar d-none d-lg-block" placeholder="Search products…"/>
+        <div class="nav-icons d-flex align-items-center ms-2">
+          <a href="#"><i class="far fa-heart"></i></a>
+          <a href="#" style="position:relative"><i class="fas fa-shopping-cart"></i><span class="badge-cart">3</span></a>
+          <a href="#"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- DEALS HERO -->
+<div class="deals-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div style="background:rgba(255,255,255,0.15);display:inline-block;padding:4px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">🔥 Weekend Flash Sale</div>
+        <h1>Up to <span style="color:#ffd700;">70% OFF</span><br>on Top Products</h1>
+        <p>Don't miss these incredible limited-time offers. Stock is running out fast!</p>
+        <div class="countdown-band" id="countdown">
+          <div class="cd-unit"><div class="cd-num" id="cd-h">11</div><div class="cd-label">Hours</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">47</div><div class="cd-label">Mins</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">22</div><div class="cd-label">Secs</div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center mt-4 mt-lg-0">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&q=80" alt="Sale" style="max-height:260px;border-radius:20px;object-fit:cover;width:100%;box-shadow:0 20px 40px rgba(0,0,0,0.25);"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <!-- TABS -->
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <h2 style="font-family:'Playfair Display',serif;color:var(--primary);font-size:1.7rem;">Today's Best Deals</h2>
+    <div class="deal-tabs">
+      <button class="deal-tab active" onclick="setTab(this,'all')">All</button>
+      <button class="deal-tab" onclick="setTab(this,'electronics')">Electronics</button>
+      <button class="deal-tab" onclick="setTab(this,'fashion')">Fashion</button>
+      <button class="deal-tab" onclick="setTab(this,'home')">Home</button>
+    </div>
+  </div>
+
+  <div class="row g-4" id="dealsGrid"></div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div class="footer-brand">Nova<span>Mart</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li>
+        <li><a href="vendors.html">Vendors</a></li><li><a href="deals.html">Deals</a></li>
+        <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.1);">
+    <p class="footer-bottom">© 2026 NovaMart. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

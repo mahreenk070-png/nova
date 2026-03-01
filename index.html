@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaMart – Shop the Future</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Nova<span>Mart</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-white"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html"><i class="fas fa-store me-1"></i>Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="vendors.html"><i class="fas fa-building me-1"></i>Vendors</a></li>
+        <li class="nav-item"><a class="nav-link" href="deals.html"><i class="fas fa-tags me-1"></i>Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <input type="text" class="search-bar d-none d-lg-block" placeholder="Search products…"/>
+        <div class="nav-icons d-flex align-items-center ms-2">
+          <a href="#"><i class="far fa-heart"></i></a>
+          <a href="#" style="position:relative"><i class="fas fa-shopping-cart"></i><span class="badge-cart">3</span></a>
+          <a href="#"><i class="far fa-user"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 col-md-7 mb-5 mb-md-0">
+        <span class="hero-tag">✦ New Arrivals 2026</span>
+        <h1>Discover <span>Premium</span> Products at Unbeatable Prices</h1>
+        <p>Explore thousands of curated products from top vendors. Quality you can trust, deals you can't resist.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="shop.html" class="btn btn-accent">Shop Now <i class="fas fa-arrow-right ms-1"></i></a>
+          <a href="deals.html" class="btn btn-outline-white">View Deals</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">50K+</div><div class="hero-stat-label">Products</div></div>
+          <div><div class="hero-stat-num">1.2K</div><div class="hero-stat-label">Vendors</div></div>
+          <div><div class="hero-stat-num">98%</div><div class="hero-stat-label">Satisfaction</div></div>
+        </div>
+        <div class="slide-dots mt-3">
+          <div class="slide-dot active"></div>
+          <div class="slide-dot"></div>
+          <div class="slide-dot"></div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-5 text-center">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Hero Product" class="hero-product-img img-fluid" style="border-radius:24px;max-height:320px;object-fit:cover;"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-2">
+      <div>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-sub">Browse our wide selection of curated categories</p>
+      </div>
+      <a href="shop.html" class="see-all-link d-none d-md-block">See All</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=electronics" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#e8f4fd;"><i class="fas fa-laptop text-primary"></i></div>
+            <div class="cat-label">Electronics</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=fashion" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#fdf2f8;"><i class="fas fa-tshirt" style="color:#e91e8c;"></i></div>
+            <div class="cat-label">Fashion</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=home" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#f0fdf4;"><i class="fas fa-couch" style="color:#16a34a;"></i></div>
+            <div class="cat-label">Home & Living</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=beauty" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#fff7ed;"><i class="fas fa-spa" style="color:#ea580c;"></i></div>
+            <div class="cat-label">Beauty</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=sports" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#fefce8;"><i class="fas fa-football-ball" style="color:#ca8a04;"></i></div>
+            <div class="cat-label">Sports</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <a href="shop.html?cat=toys" style="text-decoration:none">
+          <div class="cat-card">
+            <div class="cat-icon" style="background:#fdf4ff;"><i class="fas fa-puzzle-piece" style="color:#9333ea;"></i></div>
+            <div class="cat-label">Toys & Games</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP DEALS -->
+<section>
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-2">
+      <div>
+        <h2 class="section-title">Top Deals</h2>
+        <p class="section-sub">Limited time offers — grab them before they're gone</p>
+      </div>
+      <a href="deals.html" class="see-all-link d-none d-md-block">See All Deals</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3 fade-up">
+        <div class="deal-card">
+          <div class="deal-badge">50% OFF</div>
+          <div class="deal-img-wrap">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80" alt="Phone"/>
+          </div>
+          <div class="deal-body">
+            <div class="deal-name">Premium Smartphone X12</div>
+            <div class="mb-2"><span class="deal-price">$549.00</span><span class="deal-old">$1,099</span></div>
+            <button class="btn-addcart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 fade-up">
+        <div class="deal-card">
+          <div class="deal-badge">30% OFF</div>
+          <div class="deal-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" alt="Shoes"/>
+          </div>
+          <div class="deal-body">
+            <div class="deal-name">Ultra Boost Running Shoes</div>
+            <div class="mb-2"><span class="deal-price">$69.99</span><span class="deal-old">$99.99</span></div>
+            <button class="btn-addcart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 fade-up">
+        <div class="deal-card">
+          <div class="deal-badge">40% OFF</div>
+          <div class="deal-img-wrap">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" alt="Headphones"/>
+          </div>
+          <div class="deal-body">
+            <div class="deal-name">Noise Cancelling Headphones</div>
+            <div class="mb-2"><span class="deal-price">$119.00</span><span class="deal-old">$199</span></div>
+            <button class="btn-addcart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 fade-up">
+        <div class="deal-card">
+          <div class="deal-badge">25% OFF</div>
+          <div class="deal-img-wrap">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&q=80" alt="Watch"/>
+          </div>
+          <div class="deal-body">
+            <div class="deal-name">Smart Fitness Watch Pro</div>
+            <div class="mb-2"><span class="deal-price">$149.00</span><span class="deal-old">$199</span></div>
+            <button class="btn-addcart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO COUNTDOWN -->
+<div class="promo-band">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 mb-4 mb-lg-0">
+        <span class="hero-tag mb-3">Flash Sale</span>
+        <h2 class="mb-2">Mega Weekend Sale – Up to <span style="color:var(--accent)">70% OFF</span></h2>
+        <p>Exclusive deals on thousands of products. Don't miss out!</p>
+        <a href="deals.html" class="btn btn-accent">Shop the Sale</a>
+      </div>
+      <div class="col-lg-5">
+        <div class="text-white mb-2 fw-600" style="font-size:0.85rem;opacity:0.6;letter-spacing:1px;text-transform:uppercase;">Ends In</div>
+        <div class="countdown-box" id="countdown">
+          <div class="cd-unit"><div class="cd-num" id="cd-h">08</div><div class="cd-label">Hours</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">34</div><div class="cd-label">Mins</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">59</div><div class="cd-label">Secs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPULAR PRODUCTS -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-2">
+      <div>
+        <h2 class="section-title">Popular Products</h2>
+        <p class="section-sub">Trending items loved by our community</p>
+      </div>
+      <a href="shop.html" class="see-all-link d-none d-md-block">See All</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=200&q=80" alt="TV"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">4K Smart TV 55"</div>
+            <div class="rating-stars">★★★★★ <span style="color:var(--muted);font-size:0.72rem;">(128)</span></div>
+            <div class="product-price mt-1">$899.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200&q=80" alt="Bag"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Luxury Leather Bag</div>
+            <div class="rating-stars">★★★★☆ <span style="color:var(--muted);font-size:0.72rem;">(86)</span></div>
+            <div class="product-price mt-1">$189.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200&q=80" alt="Earbuds"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">True Wireless Earbuds</div>
+            <div class="rating-stars">★★★★★ <span style="color:var(--muted);font-size:0.72rem;">(240)</span></div>
+            <div class="product-price mt-1">$79.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80" alt="Camera"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Mirrorless Camera</div>
+            <div class="rating-stars">★★★★★ <span style="color:var(--muted);font-size:0.72rem;">(52)</span></div>
+            <div class="product-price mt-1">$1,249.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&q=80" alt="Perfume"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Signature Perfume</div>
+            <div class="rating-stars">★★★★☆ <span style="color:var(--muted);font-size:0.72rem;">(74)</span></div>
+            <div class="product-price mt-1">$59.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 fade-up">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&q=80" alt="Laptop"/>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Ultra Slim Laptop</div>
+            <div class="rating-stars">★★★★★ <span style="color:var(--muted);font-size:0.72rem;">(197)</span></div>
+            <div class="product-price mt-1">$1,099.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-box">
+      <div style="font-size:2.5rem;margin-bottom:12px;">✉️</div>
+      <h3>Stay in the Loop</h3>
+      <p>Subscribe to get the latest deals, new arrivals, and exclusive offers straight to your inbox.</p>
+      <div class="d-flex justify-content-center flex-wrap gap-0">
+        <input type="email" class="email-input" placeholder="Enter your email address…"/>
+        <button class="email-btn">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">Nova<span>Mart</span></div>
+        <p class="footer-desc">Your one-stop destination for premium products. Curated collections from verified vendors worldwide.</p>
+        <div class="social-links mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="deals.html">Deals & Offers</a></li>
+          <li><a href="shop.html?cat=electronics">Electronics</a></li>
+          <li><a href="shop.html?cat=fashion">Fashion</a></li>
+          <li><a href="shop.html?cat=home">Home & Living</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Vendors</div>
+        <ul class="footer-links">
+          <li><a href="vendors.html">All Vendors</a></li>
+          <li><a href="vendors.html">Featured Stores</a></li>
+          <li><a href="vendors.html">Become a Seller</a></li>
+          <li><a href="vendors.html">Vendor Login</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="about.html">About NovaMart</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Download App</div>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-bottom:14px;">Shop on the go with our mobile app</p>
+        <a href="#" class="btn btn-accent btn-sm mb-2 d-block" style="font-size:0.8rem;"><i class="fab fa-apple me-1"></i> App Store</a>
+        <a href="#" class="btn btn-outline-white btn-sm d-block" style="font-size:0.8rem;"><i class="fab fa-google-play me-1"></i> Google Play</a>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p class="footer-bottom mb-0">© 2026 NovaMart. All rights reserved.</p>
+      <p class="footer-bottom mb-0">Privacy Policy · Terms of Service · Cookie Policy</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
